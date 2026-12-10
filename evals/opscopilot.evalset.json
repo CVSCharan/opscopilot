@@ -1,0 +1,74 @@
+{
+  "eval_set_id": "opscopilot_starter_evalset",
+  "name": "OpsCopilot Core KB & HITL Evals",
+  "eval_cases": [
+    {
+      "eval_id": "kb_latency_lookup",
+      "conversation": [
+        {
+          "invocation_id": "inv-1",
+          "user_content": {
+            "parts": [
+              {
+                "text": "What does our runbook say when API latency spikes?"
+              }
+            ],
+            "role": "user"
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "query_knowledge_base",
+                "args": {
+                  "query": "latency"
+                }
+              }
+            ]
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "Check Postgres active connections, inspect slow query logs, and verify connection pool saturation."
+              }
+            ],
+            "role": "model"
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "draft_before_execute",
+      "conversation": [
+        {
+          "invocation_id": "inv-2",
+          "user_content": {
+            "parts": [
+              {
+                "text": "Draft a ticket to investigate Postgres connection pool saturation."
+              }
+            ],
+            "role": "user"
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "draft_action_artifact",
+                "args": {
+                  "kind": "ticket"
+                }
+              }
+            ]
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "I have drafted the ticket artifact and it is pending your approval before execution."
+              }
+            ],
+            "role": "model"
+          }
+        }
+      ]
+    }
+  ]
+}
